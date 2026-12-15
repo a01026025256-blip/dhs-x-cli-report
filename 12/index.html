@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DHS-X-CLI 원본 vs 수정본</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/sun-typeface/SUIT@2/fonts/static/woff2/SUIT.css">
+<style>
+  :root{--dark:#3C3C3C;--body:#6B6B6B;--num:#8A8A8A;--soft:#B5B5B5;--line:#D9D9D9;--panel:#F1F1F1}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;background:#2b2b2b;font-family:'SUIT','Pretendard','Malgun Gothic',sans-serif;color:var(--body);word-break:keep-all}
+  #stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+  #deck{width:1333px;height:750px;position:relative;transform-origin:center center}
+  .slide{position:absolute;inset:0;background:#fff;overflow:hidden;display:none}
+  .slide.on{display:block}
+  .a{position:absolute}
+  .panel{position:absolute;background:var(--panel)}
+  /* 오른쪽 레일 */
+  .rail-line{left:1255px;top:0;width:1px;height:750px;background:var(--line)}
+  .rail-menu{left:1260px;top:28px;width:40px;text-align:center;font-size:25px;color:var(--dark)}
+  .rail-text{left:1278px;top:375px;transform:translate(-50%,-50%) rotate(-90deg);white-space:nowrap;font-size:14px;color:var(--body)}
+  .rail-down{left:1260px;top:680px;width:40px;text-align:center;font-size:22px;color:var(--num)}
+  .pageno{left:75px;top:695px;font-size:14px;color:var(--body)}
+  /* 타이포 */
+  .title{left:75px;top:50px;font-size:44px;font-weight:700;color:var(--num);line-height:75px}
+  .title b{color:var(--dark)}
+  .sub{left:75px;top:125px;font-size:19px;color:var(--body)}
+  .h18{font-size:25px;font-weight:700;color:var(--dark);line-height:1.3}
+  .h16{font-size:22px;font-weight:700;color:var(--dark);line-height:1.3}
+  .p14{font-size:19px;line-height:1.45;color:var(--body)}
+  .big{font-weight:700;color:var(--num);line-height:1}
+  .circle{position:absolute;border-radius:50%;border:1.4px solid var(--num);background:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--dark)}
+  /* 표 */
+  table.diff{border-collapse:collapse;font-size:21px}
+  table.diff td{height:72px;padding:0 15px;border-bottom:1px solid var(--line);vertical-align:middle}
+  table.diff tr:first-child td{font-size:19px;font-weight:700;color:var(--dark)}
+  table.diff td.s{font-weight:700;color:var(--dark)}
+  ul.dots{list-style:none}
+  ul.dots li{position:relative;padding-left:28px;margin-bottom:11px;font-size:19px;line-height:1.35}
+  ul.dots li::before{content:"•";position:absolute;left:4px;color:var(--body)}
+  /* 막대 그래프 */
+  .bar-row{display:flex;align-items:center;height:110px}
+  .bar-lbl{width:185px;text-align:right;padding-right:20px;font-size:19px;color:var(--body)}
+  .bar{height:72px}
+  .bar-val{padding-left:12px;font-size:22px;font-weight:700;color:var(--dark)}
+  /* 조작부 */
+  #nav{position:fixed;bottom:14px;right:18px;display:flex;gap:8px;align-items:center;font:13px 'SUIT',sans-serif;color:#ccc;z-index:5}
+  #nav button{background:#444;color:#eee;border:0;border-radius:4px;width:34px;height:30px;font-size:16px;cursor:pointer}
+  #nav button:hover{background:#555}
+  #bar{position:fixed;left:0;bottom:0;height:3px;background:#8A8A8A;transition:width .2s}
+  @media print{
+    @page{size:1333px 750px;margin:0}
+    html,body{background:#fff}
+    #stage{position:static;display:block}
+    #deck{transform:none!important;width:auto;height:auto}
+    .slide{display:block!important;position:relative;width:1333px;height:750px;page-break-after:always}
+    #nav,#bar{display:none}
+  }
+</style>
+</head>
+<body>
+<div id="stage"><div id="deck">
+
+<!-- 1 표지 -->
+<section class="slide">
+  <div class="panel" style="left:660px;top:0;width:340px;height:750px"></div>
+  <div class="a" style="left:675px;top:35px;font-size:72px;font-weight:700;color:#fff">harness</div>
+  <div class="a" style="left:75px;top:60px;font-size:15px">Report&nbsp; —</div>
+  <div class="a" style="left:75px;top:270px;font-size:75px;font-weight:700;color:var(--num)"><b style="color:var(--dark)">원</b>본 vs 수정본.</div>
+  <div class="a p14" style="left:75px;top:390px;font-size:22px">DHS-X-CLI 하네스를 고쳐 보며<br>달라진 것, 좋아진 것, 그리고 대가</div>
+  <div class="circle" style="left:75px;top:635px;width:50px;height:50px;font-size:19px">↓</div>
+  <div class="a" style="left:900px;top:650px;width:330px;text-align:right;font-size:15px">제품디자인프로젝트 · 2026-12</div>
+</section>
+
+<!-- 2 순서 -->
+<section class="slide">
+  <div class="a title"><b>순</b>서.</div>
+  <div class="a sub">네 가지 질문으로 정리했습니다</div>
+  <div class="a" style="left:75px;top:245px;width:1145px;display:grid;grid-template-columns:repeat(4,1fr)">
+    <div><div class="circle" style="position:relative;width:75px;height:75px;font-size:22px">01</div><div class="h18" style="margin-top:35px">무엇이 달라졌나</div><div class="p14" style="margin-top:12px">원본과 수정본을<br>영역별로 비교</div></div>
+    <div><div class="circle" style="position:relative;width:75px;height:75px;font-size:22px">02</div><div class="h18" style="margin-top:35px">왜·어떻게 고쳤나</div><div class="p14" style="margin-top:12px">내가 본 문제, 대화 중<br>찾은 문제, 취향</div></div>
+    <div><div class="circle" style="position:relative;width:75px;height:75px;font-size:22px">03</div><div class="h18" style="margin-top:35px">무엇이 좋아졌나</div><div class="p14" style="margin-top:12px">좋아진 점과<br>그 대가</div></div>
+    <div><div class="circle" style="position:relative;width:75px;height:75px;font-size:22px">04</div><div class="h18" style="margin-top:35px">남은 숙제</div><div class="p14" style="margin-top:12px">다음에 고칠 것과<br>다음 단계</div></div>
+  </div>
+</section>
+
+<!-- 3 한눈에 -->
+<section class="slide">
+  <div class="panel" style="left:455px;top:0;width:385px;height:750px"></div>
+  <div class="a title"><b>한</b>눈에.</div>
+  <div class="a sub">수정본을 숫자로 보면</div>
+  <div class="a" style="left:85px;top:205px;width:1150px;display:grid;grid-template-columns:repeat(3,385px)">
+    <div><div class="big" style="font-size:92px">18</div><div class="h18" style="margin-top:22px">바뀐 파일</div><div class="p14" style="margin-top:12px">줄바꿈만 다른 3개를 빼고<br>내용이 바뀐 파일 수</div></div>
+    <div><div class="big" style="font-size:92px">15</div><div class="h18" style="margin-top:22px">고친 점</div><div class="p14" style="margin-top:12px">내가 본 문제 4 · 대화 중<br>찾은 문제 7 · 취향 4</div></div>
+    <div><div class="big" style="font-size:92px">13</div><div class="h18" style="margin-top:22px">테스트 통과</div><div class="p14" style="margin-top:12px">보호 훅 시험 13건이<br>모두 기대대로 동작</div></div>
+  </div>
+  <div class="a h18" style="left:85px;top:555px">검사는 더 정직해지고 우회로는 줄었다. 대신 할 일과 승인 창이 늘었다.</div>
+</section>
+
+<!-- 4 문제 -->
+<section class="slide">
+  <div class="panel" style="left:545px;top:0;width:250px;height:750px"></div>
+  <div class="a title"><b>문</b>제.</div>
+  <div class="a sub">원본 하네스의 두 가지 빈틈</div>
+  <div class="circle" style="left:595px;top:285px;width:150px;height:150px;font-size:75px;color:var(--num);border-width:2px">?</div>
+  <div class="a" style="left:75px;top:230px;width:400px">
+    <div style="font-size:33px;font-weight:700;color:var(--dark)">01&nbsp; —</div>
+    <div class="h18" style="margin-top:20px">근거가 가짜여도 통과</div>
+    <div class="p14" style="margin-top:14px">레퍼런스 칸에 'http'가 몇 개인지만 셌다.<br>열어 보지 않은 URL이나 같은 URL을<br>돌려 써도 검사를 통과했다.</div>
+  </div>
+  <div class="a" style="left:830px;top:230px;width:400px">
+    <div style="font-size:33px;font-weight:700;color:var(--dark)">02&nbsp; —</div>
+    <div class="h18" style="margin-top:20px">사람의 자리가 뚫려 있음</div>
+    <div class="p14" style="margin-top:14px">PowerShell 명령은 보호 훅이 보지 않아<br>승인 창을 건너뛸 수 있었다. 환경변수<br>한 줄로 링크 검사도 끌 수 있었다.</div>
+  </div>
+</section>
+
+<!-- 5 차이 -->
+<section class="slide">
+  <div class="panel" style="left:755px;top:190px;width:465px;height:485px"></div>
+  <div class="a title"><b>차</b>이.</div>
+  <div class="a sub">원본과 수정본, 다섯 영역 비교</div>
+  <table class="diff a" style="left:75px;top:200px;width:1145px">
+    <colgroup><col style="width:275px"><col style="width:405px"><col style="width:465px"></colgroup>
+    <tr><td>영역</td><td>원본</td><td>수정본</td></tr>
+    <tr><td class="s">사람이 고르는 자리</td><td>4곳</td><td class="s">5곳 — 제품 유형 게이트 추가</td></tr>
+    <tr><td class="s">링크 검사</td><td>http 개수만 셈</td><td class="s">모든 링크에 실제로 접속</td></tr>
+    <tr><td class="s">Phase 5 카드</td><td>이름 · 분류 · 서술 · URL</td><td class="s">+ 근거 · 차별점 · 실현성, 조기 필터</td></tr>
+    <tr><td class="s">이미지</td><td>흰 배경, 커피 드리퍼 고정값</td><td class="s">공통 톤 + 헌장 값, 사람이 그림</td></tr>
+    <tr><td class="s">명령</td><td>10개</td><td class="s">12개 — type · urls 추가</td></tr>
+  </table>
+</section>
+
+<!-- 6 내가 본 문제 -->
+<section class="slide">
+  <div class="a title"><b>내</b>가 본 문제.</div>
+  <div class="a sub">쓰다 보니 걸렸던 네 가지 — 2026-11-18~25</div>
+  <div class="a" style="left:75px;top:215px;width:1160px;display:grid;grid-template-columns:580px 580px;row-gap:70px">
+    <div style="display:flex;gap:25px"><div class="circle" style="position:relative;flex:none;width:60px;height:60px;font-size:19px">1</div><div><div class="h18">가짜 근거로 칸 채우기</div><div class="p14" style="margin-top:12px">URL 가드: 모든 링크에 실제로 접속해<br>없는 페이지 · 예시 주소는 실패 처리</div></div></div>
+    <div style="display:flex;gap:25px"><div class="circle" style="position:relative;flex:none;width:60px;height:60px;font-size:19px">2</div><div><div class="h18">커피 드리퍼에 쏠린 예시</div><div class="p14" style="margin-top:12px">예시를 무드등 · 우산 · 가습기로 바꾸고<br>이미지 고정값 대신 헌장 값을 사용</div></div></div>
+    <div style="display:flex;gap:25px"><div class="circle" style="position:relative;flex:none;width:60px;height:60px;font-size:19px">3</div><div><div class="h18">프롬프트에 안 닿는 skills</div><div class="p14" style="margin-top:12px">읽기만 하던 skills에서 요약 구간만<br>Phase 5 프롬프트에 실제로 주입</div></div></div>
+    <div style="display:flex;gap:25px"><div class="circle" style="position:relative;flex:none;width:60px;height:60px;font-size:19px">4</div><div><div class="h18">문서와 실제 동작 불일치</div><div class="p14" style="margin-top:12px">문서는 '자동 생성', 실제는 사람이 그림 →<br>'이미지 원칙'으로 표현을 통일</div></div></div>
+  </div>
+</section>
+
+<!-- 7 대화 중 찾은 문제 -->
+<section class="slide">
+  <div class="panel" style="left:75px;top:190px;width:1145px;height:155px"></div>
+  <div class="a title"><b>대</b>화 중 찾은 문제.</div>
+  <div class="a sub">AI와 점검하며 찾은 7가지 — 직접 재현하고 고친 뒤 다시 시험</div>
+  <div class="a" style="left:110px;top:220px;width:1110px;display:grid;grid-template-columns:repeat(3,385px)">
+    <div style="display:flex;gap:20px;align-items:center"><div class="circle" style="position:relative;flex:none;width:90px;height:90px;font-size:22px">01</div><div><div class="h18">재현</div><div class="p14" style="margin-top:6px">가짜 산출물로 다시 일으킴</div></div></div>
+    <div style="display:flex;gap:20px;align-items:center"><div class="circle" style="position:relative;flex:none;width:90px;height:90px;font-size:22px">02</div><div><div class="h18">수정</div><div class="p14" style="margin-top:6px">검사기 · 보호 훅 수정, 백업 3곳</div></div></div>
+    <div style="display:flex;gap:20px;align-items:center"><div class="circle" style="position:relative;flex:none;width:90px;height:90px;font-size:22px">03</div><div><div class="h18">재검증</div><div class="p14" style="margin-top:6px">같은 시험 재실행, 13건 통과</div></div></div>
+  </div>
+  <div class="a" style="left:75px;top:385px;width:550px">
+    <div class="h16">버그 4</div>
+    <ul class="dots" style="margin-top:16px">
+      <li>오프라인이면 모든 링크를 '없는 페이지'로 → 수업 멈춤</li>
+      <li>'-' 대시를 쓰면 탈락 카드가 후보로 통과</li>
+      <li>'- 근거:' 같은 정상 형식을 오류로 판정</li>
+      <li>'✅ 통과'를 판정 실패로 처리</li>
+    </ul>
+  </div>
+  <div class="a" style="left:665px;top:385px;width:555px">
+    <div class="h16">구멍 3</div>
+    <ul class="dots" style="margin-top:16px">
+      <li>URL 0개여도 통과 → 카드의 50% 이상 필요</li>
+      <li>검사 끄기 스위치 → 승인 창 · 경고 · 기록</li>
+      <li>PowerShell로 승인 창 우회 → 감시 추가</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 8 근거 기준 -->
+<section class="slide">
+  <div class="panel" style="left:500px;top:190px;width:740px;height:485px"></div>
+  <div class="a title"><b>근</b>거 기준.</div>
+  <div class="a sub">레퍼런스 검사가 얼마나 엄격해졌나 — 카드 50장 기준</div>
+  <div class="a big" style="left:75px;top:225px;font-size:83px">20 / 25</div>
+  <div class="a h16" style="left:75px;top:335px">실제 URL / 통과에 필요한 URL</div>
+  <div class="a p14" style="left:75px;top:395px;width:410px">진행 중인 '가정용 도색부스' Phase 5 초안.<br>원본 기준이면 그대로 통과하지만,<br>수정본 기준으로는 실제로 열어 본 URL이<br>5개 부족해 다음 단계로 못 넘어간다.</div>
+  <div class="a" style="left:530px;top:215px;width:680px">
+    <div style="text-align:center;font-size:19px;color:var(--dark);margin-bottom:30px">통과에 필요한 실제 URL 수</div>
+    <div class="bar-row"><div class="bar-lbl">원본 통과 기준</div><div class="bar" style="width:0"></div><div class="bar-val">0</div></div>
+    <div class="bar-row"><div class="bar-lbl">수정본 통과 기준</div><div class="bar" style="width:395px;background:var(--dark)"></div><div class="bar-val">25</div></div>
+    <div class="bar-row"><div class="bar-lbl">실제 초안</div><div class="bar" style="width:316px;background:var(--num)"></div><div class="bar-val">20</div></div>
+  </div>
+</section>
+
+<!-- 9 내 방식대로 -->
+<section class="slide">
+  <div class="panel" style="left:75px;top:190px;width:330px;height:485px"></div>
+  <div class="a title"><b>내</b> 방식대로.</div>
+  <div class="a sub">결함은 아니지만 작업 방식에 맞춘 네 가지</div>
+  <div class="a big" style="left:110px;top:240px;font-size:122px">4</div>
+  <div class="a h18" style="left:110px;top:385px">취향에 맞춘 변경</div>
+  <div class="a p14" style="left:110px;top:440px">2026-11-18<br>사용자 맞춤</div>
+  <div class="a" style="left:450px;top:205px;width:770px">
+    <div style="height:115px"><div class="h18">제품 유형 게이트</div><div class="p14" style="margin-top:8px">양산형 / 컨셉형을 사람이 고르면 가격 · 소재 제약과 Phase 6·7 목표가 바뀐다</div></div>
+    <div style="height:115px"><div class="h18">아이디어 카드 깊이</div><div class="p14" style="margin-top:8px">카드마다 근거 · 차별점 · 실현성, 조기 필터로 시장 중복 · 실현 불가를 먼저 거른다</div></div>
+    <div style="height:115px"><div class="h18">발표용 이미지 톤</div><div class="p14" style="margin-top:8px">웜그레이 배경과 같은 조명으로 컨셉 4장과 7존 그림이 한 세트로 보인다</div></div>
+    <div style="height:115px"><div class="h18">Claude 작업 방식</div><div class="p14" style="margin-top:8px">complete 전 검토표, 표 위주 답변, 섹션마다 발표용 헤드라인</div></div>
+  </div>
+</section>
+
+<!-- 10 득과 실 -->
+<section class="slide">
+  <div class="panel" style="left:555px;top:0;width:180px;height:750px"></div>
+  <div class="a title"><b>득</b>과 실.</div>
+  <div class="a sub">좋아진 점과 그 대가</div>
+  <div class="circle" style="left:595px;top:235px;width:100px;height:100px;font-size:44px">+</div>
+  <div class="circle" style="left:595px;top:435px;width:100px;height:100px;font-size:44px">−</div>
+  <div class="a" style="left:75px;top:195px;width:455px">
+    <div class="h16" style="color:var(--num)">좋아진 점</div>
+    <div style="margin-top:28px;height:130px"><div class="h18">근거가 진짜여야 통과</div><div class="p14" style="margin-top:10px">링크 접속 확인 + 실제 URL 50%</div></div>
+    <div style="height:130px"><div class="h18">수업이 덜 멈춘다</div><div class="p14" style="margin-top:10px">오프라인 오판 · 형식 오탐 제거</div></div>
+    <div style="height:130px"><div class="h18">사람의 자리가 지켜진다</div><div class="p14" style="margin-top:10px">Bash · PowerShell 모두 승인 창</div></div>
+  </div>
+  <div class="a" style="left:775px;top:195px;width:455px">
+    <div class="h16" style="color:var(--num)">대가</div>
+    <div style="margin-top:28px;height:130px"><div class="h18">할 일과 시간이 늘었다</div><div class="p14" style="margin-top:10px">complete마다 링크 접속, 초안 URL 5개 부족</div></div>
+    <div style="height:130px"><div class="h18">컨셉형이면 검사가 느슨</div><div class="p14" style="margin-top:10px">가격은 경고만, MVP · PSM 검사 해제</div></div>
+    <div style="height:130px"><div class="h18">승인 창 · 관리 부담 증가</div><div class="p14" style="margin-top:10px">프롬프트 · 검사기 · 훅을 짝 맞춰 고쳐야</div></div>
+  </div>
+</section>
+
+<!-- 11 남은 숙제 -->
+<section class="slide">
+  <div class="a title"><b>남</b>은 숙제.</div>
+  <div class="a sub">아직 손대지 않은 것, 우선순위 순</div>
+  <div class="a" style="left:645px;top:195px;width:1px;height:475px;background:var(--soft)"></div>
+  <div class="a" style="left:75px;top:205px;width:1145px">
+    <div style="position:relative;height:118px">
+      <div class="circle" style="left:557px;top:10px;width:26px;height:26px;border-color:var(--body)"></div>
+      <div class="a h16" style="left:615px;top:5px">먼저</div>
+      <div class="a" style="right:605px;top:0;text-align:right"><div class="h16">② 컨셉형 완화 막기</div><div class="p14" style="margin-top:6px">가격 초과 시 '컨셉형이라 허용' 문장 요구,<br>유형이 바뀌면 이전 단계 재실행</div></div>
+    </div>
+    <div style="position:relative;height:118px">
+      <div class="circle" style="left:557px;top:10px;width:26px;height:26px;border-color:var(--body)"></div>
+      <div class="a h16" style="right:620px;top:5px;text-align:right">먼저</div>
+      <div class="a" style="left:615px;top:0"><div class="h16">③ 확인 못 한 링크</div><div class="p14" style="margin-top:6px">확인 못 한 URL이 절반을 넘으면 실패,<br>오프라인 통과는 기록 후 재검사</div></div>
+    </div>
+    <div style="position:relative;height:118px">
+      <div class="circle" style="left:557px;top:10px;width:26px;height:26px;border-color:var(--body)"></div>
+      <div class="a h16" style="left:615px;top:5px">다음</div>
+      <div class="a" style="right:605px;top:0;text-align:right"><div class="h16">⑨ 이미지 사용 장면</div><div class="p14" style="margin-top:6px">5+ 지시문에 '3 핵심 사용 (장면)'<br>형식을 넣어 그림 장면을 살림</div></div>
+    </div>
+    <div style="position:relative;height:118px">
+      <div class="circle" style="left:557px;top:10px;width:26px;height:26px;border-color:var(--body)"></div>
+      <div class="a h16" style="right:620px;top:5px;text-align:right">정리</div>
+      <div class="a" style="left:615px;top:0"><div class="h16">⑩ ⑪ ⑫ 기존 문제</div><div class="p14" style="margin-top:6px">스킬 주입 정리, 가격 검사에 한글 소재명,<br>빈 금지어 오판 제거</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 12 다음 단계 -->
+<section class="slide">
+  <div class="panel" style="left:775px;top:0;width:480px;height:750px"></div>
+  <div class="a title"><b>다</b>음 단계.</div>
+  <div class="a sub">결론과 바로 할 일</div>
+  <div class="a" style="left:75px;top:250px;font-size:56px;font-weight:700;color:var(--dark);line-height:1.2">더 정직한 검사,<br>대신 더 많은 손.</div>
+  <div class="a p14" style="left:75px;top:455px">고친 파일은 모두 백업이 있어 언제든 되돌릴 수 있다.</div>
+  <div class="a" style="left:815px;top:210px;width:420px">
+    <div style="display:flex;gap:25px;height:145px"><div class="circle" style="position:relative;flex:none;width:60px;height:60px;font-size:19px">1</div><div class="p14" style="color:var(--dark);padding-top:4px">새 세션에서 PowerShell 승인 창이<br>실제로 뜨는지 확인</div></div>
+    <div style="display:flex;gap:25px;height:145px"><div class="circle" style="position:relative;flex:none;width:60px;height:60px;font-size:19px">2</div><div class="p14" style="color:var(--dark);padding-top:4px">도색부스 Phase 5: 실제로 연<br>URL 5개 이상 추가 → complete</div></div>
+    <div style="display:flex;gap:25px;height:145px"><div class="circle" style="position:relative;flex:none;width:60px;height:60px;font-size:19px">3</div><div class="p14" style="color:var(--dark);padding-top:4px">남은 숙제 ② ③부터<br>고칠지 결정</div></div>
+  </div>
+</section>
+
+</div></div>
+<div id="nav"><button id="prev" aria-label="이전">‹</button><span id="count"></span><button id="next" aria-label="다음">›</button><button id="full" aria-label="전체 화면">⤢</button></div>
+<div id="bar"></div>
+<script>
+  const slides=[...document.querySelectorAll('.slide')];
+  // 모든 장에 오른쪽 레일, 표지 제외 장 번호
+  slides.forEach((s,i)=>{
+    s.insertAdjacentHTML('beforeend','<div class="a rail-line"></div><div class="a rail-menu">≡</div><div class="a rail-text">DHS-X-CLI&nbsp; 하네스 점검 보고</div><div class="a rail-down">↓</div>'+(i?'<div class="a pageno">'+(i+1)+'</div>':''));
+  });
+  let cur=Math.max(0,Math.min(slides.length-1,(parseInt(location.hash.slice(1))||1)-1));
+  const deck=document.getElementById('deck');
+  function fit(){const k=Math.min(innerWidth/1333,innerHeight/750);deck.style.transform='scale('+k+')';}
+  function show(n){cur=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,i)=>s.classList.toggle('on',i===cur));
+    document.getElementById('count').textContent=(cur+1)+' / '+slides.length;
+    document.getElementById('bar').style.width=((cur+1)/slides.length*100)+'%';history.replaceState(null,'','#'+(cur+1));}
+  addEventListener('resize',fit);
+  addEventListener('keydown',e=>{
+    if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();show(cur+1);}
+    else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();show(cur-1);}
+    else if(e.key==='Home')show(0);else if(e.key==='End')show(slides.length-1);
+    else if(e.key==='f')toggleFull();});
+  document.getElementById('stage').addEventListener('click',e=>show(e.clientX<innerWidth/3?cur-1:cur+1));
+  document.getElementById('prev').onclick=()=>show(cur-1);
+  document.getElementById('next').onclick=()=>show(cur+1);
+  function toggleFull(){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();}
+  document.getElementById('full').onclick=toggleFull;
+  fit();show(cur);
+</script>
+</body>
+</html>
