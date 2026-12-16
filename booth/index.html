@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>가정용 도색부스 — 컨셉 디자인 발표 (50장)</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#111;font-family:'Malgun Gothic',sans-serif;color:#ccc}
+#stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+img.s{display:none;max-width:100vw;max-height:100vh;width:auto;height:auto;aspect-ratio:16/9;user-select:none}
+img.s.on{display:block}
+#nav{position:fixed;bottom:12px;right:16px;display:flex;gap:8px;align-items:center;font-size:13px;z-index:5;opacity:.85}
+#nav button{background:#333;color:#eee;border:0;border-radius:4px;width:34px;height:30px;font-size:16px;cursor:pointer}
+#nav button:hover{background:#555}
+#bar{position:fixed;left:0;bottom:0;height:3px;background:#B9F46C;transition:width .2s}
+#grid{display:none;position:fixed;inset:0;overflow:auto;background:#111;padding:24px;z-index:10;
+  grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+#grid.on{display:grid}
+#grid figure{cursor:pointer} #grid img{width:100%;display:block;border:2px solid transparent}
+#grid figure:hover img{border-color:#B9F46C} #grid figcaption{font-size:12px;padding:4px 2px}
+.old{position:fixed;top:10px;right:16px;font-size:12px;color:#888;z-index:5;background:#222;padding:3px 9px;border-radius:4px;opacity:.85} .old a{color:#aaa}
+@media print{@page{size:1920px 1080px;margin:0} #nav,#bar,#grid,.old{display:none!important}
+  #stage{position:static;display:block} img.s{display:block!important;width:1920px;height:1080px;max-width:none;max-height:none;page-break-after:always}}
+</style>
+</head>
+<body>
+<div id="stage">
+<img class="s" src="slides/s01.webp" alt="1. Concept Design — 가정용 도색부스" loading="eager" decoding="async">
+<img class="s" src="slides/s02.webp" alt="2. Core Message — 더 세게 빨아들이는 부스가 아니라, 이제 괜찮다고 말해주는 부스." loading="eager" decoding="async">
+<img class="s" src="slides/s03.webp" alt="3. Contents" loading="lazy" decoding="async">
+<img class="s" src="slides/s04.webp" alt="4. Overview — 숫자로 본 출발점" loading="lazy" decoding="async">
+<img class="s" src="slides/s05.webp" alt="5. Phase 1 — Market" loading="lazy" decoding="async">
+<img class="s" src="slides/s06.webp" alt="6. STEEP+B — 작은 방, 성인 취미, 실내 공기" loading="lazy" decoding="async">
+<img class="s" src="slides/s07.webp" alt="7. Price — 가격 경쟁만 있다" loading="lazy" decoding="async">
+<img class="s" src="slides/s08.webp" alt="8. Competitors — 소음을 숫자로 밝힌 곳은 하나뿐" loading="lazy" decoding="async">
+<img class="s" src="slides/s09.webp" alt="9. Positioning — 빈자리는 숫자 공개" loading="lazy" decoding="async">
+<img class="s" src="slides/s10.webp" alt="10. Opportunity — 세 개의 시장 기회" loading="lazy" decoding="async">
+<img class="s" src="slides/s11.webp" alt="11. Whitespace — 시장은 흡입력으로만 경쟁한다. 조용함·냄새·시선·감촉이 비어 있다." loading="lazy" decoding="async">
+<img class="s" src="slides/s12.webp" alt="12. Phase 2 — People" loading="lazy" decoding="async">
+<img class="s" src="slides/s13.webp" alt="13. Persona — 같은 질문을 하는 두 사람" loading="lazy" decoding="async">
+<img class="s" src="slides/s14.webp" alt="14. Persona A — 서윤: 침대 옆에 둬도 되는 가구" loading="lazy" decoding="async">
+<img class="s" src="slides/s15.webp" alt="15. Persona B — 밤 10시에 끝나는 취미" loading="lazy" decoding="async">
+<img class="s" src="slides/s16.webp" alt="16. Ritual — 괴로운 건 앞과 뒤" loading="lazy" decoding="async">
+<img class="s" src="slides/s17.webp" alt="17. Noise — 목표보다 10dB 시끄럽다" loading="lazy" decoding="async">
+<img class="s" src="slides/s18.webp" alt="18. Pain Point — 페인포인트 Top 3" loading="lazy" decoding="async">
+<img class="s" src="slides/s19.webp" alt="19. Latent Needs — 말하지 않은 다섯 가지 니즈" loading="lazy" decoding="async">
+<img class="s" src="slides/s20.webp" alt="20. Insight — 사용자는 냄새를 코로 측정하고 있다." loading="lazy" decoding="async">
+<img class="s" src="slides/s21.webp" alt="21. Phase 3 — Define" loading="lazy" decoding="async">
+<img class="s" src="slides/s22.webp" alt="22. Core Value — 냄새·소음·흔적이 남지 않았음을 눈으로 확인하고, 5분 만에 펴고 접는 도색 환경." loading="lazy" decoding="async">
+<img class="s" src="slides/s23.webp" alt="23. Differentiation — 흡입구가 아니라 확신을 설계한다" loading="lazy" decoding="async">
+<img class="s" src="slides/s24.webp" alt="24. Sensory — 감각 언어 다섯 가지" loading="lazy" decoding="async">
+<img class="s" src="slides/s25.webp" alt="25. Signal — 색 대신 길이로 말한다" loading="lazy" decoding="async">
+<img class="s" src="slides/s26.webp" alt="26. Success Criteria — 여섯 개의 숫자로 증명한다" loading="lazy" decoding="async">
+<img class="s" src="slides/s27.webp" alt="27. Phase 4 — Material" loading="lazy" decoding="async">
+<img class="s" src="slides/s28.webp" alt="28. Size — 펴면 작업대, 접으면 책장 한 칸" loading="lazy" decoding="async">
+<img class="s" src="slides/s29.webp" alt="29. Material Matrix — 부위마다 다른 재료" loading="lazy" decoding="async">
+<img class="s" src="slides/s30.webp" alt="30. CMF — 색은 셋, 빛은 하나" loading="lazy" decoding="async">
+<img class="s" src="slides/s31.webp" alt="31. Why — 왜 이 소재인가" loading="lazy" decoding="async">
+<img class="s" src="slides/s32.webp" alt="32. Structure — 빛·필터·레일의 구성" loading="lazy" decoding="async">
+<img class="s" src="slides/s33.webp" alt="33. MoSCoW — Must 다섯 개 = 원칙 다섯 개" loading="lazy" decoding="async">
+<img class="s" src="slides/s34.webp" alt="34. Risk — 가장 큰 적: 시너, 소음 대 풍량" loading="lazy" decoding="async">
+<img class="s" src="slides/s35.webp" alt="35. Cost — 원가: 확인된 것만" loading="lazy" decoding="async">
+<img class="s" src="slides/s36.webp" alt="36. Phase 5 초안 — Ideation" loading="lazy" decoding="async">
+<img class="s" src="slides/s37.webp" alt="37. HMW — 세 개의 HMW 질문" loading="lazy" decoding="async">
+<img class="s" src="slides/s38.webp" alt="38. Method — 카드 50장을 만드는 법" loading="lazy" decoding="async">
+<img class="s" src="slides/s39.webp" alt="39. Cards — 전제를 깨는 카드 26장" loading="lazy" decoding="async">
+<img class="s" src="slides/s40.webp" alt="40. Filter — 50장에서 후보 8개로" loading="lazy" decoding="async">
+<img class="s" src="slides/s41.webp" alt="41. Phase 5 초안 — Candidates" loading="lazy" decoding="async">
+<img class="s" src="slides/s42.webp" alt="42. Candidates — 후보 8개, 힘을 준 곳이 다르다" loading="lazy" decoding="async">
+<img class="s" src="slides/s43.webp" alt="43. Form Language — 여덟 후보 모두 웜그레이 무광 판금 블록이다." loading="lazy" decoding="async">
+<img class="s" src="slides/s44.webp" alt="44. Candidates — 공간을 다루는 후보, 공기를 다루는 후보" loading="lazy" decoding="async">
+<img class="s" src="slides/s45.webp" alt="45. Candidates — 빛을 다루는 후보, 몸을 다루는 후보" loading="lazy" decoding="async">
+<img class="s" src="slides/s46.webp" alt="46. Feasibility — 지금 만들 수 있는 것과 없는 것" loading="lazy" decoding="async">
+<img class="s" src="slides/s47.webp" alt="47. Gate — Next" loading="lazy" decoding="async">
+<img class="s" src="slides/s48.webp" alt="48. Status — 지금 위치: Phase 5 초안" loading="lazy" decoding="async">
+<img class="s" src="slides/s49.webp" alt="49. Open Questions — 확인할 것과 사람이 정할 것" loading="lazy" decoding="async">
+<img class="s" src="slides/s50.webp" alt="50. Thank you" loading="lazy" decoding="async">
+</div>
+<div class="old"><a href="../">DHS-X 보고서</a></div>
+<div id="grid"></div>
+<div id="nav"><button id="prev" aria-label="이전">‹</button><span id="count"></span><button id="next" aria-label="다음">›</button><button id="gbtn" aria-label="전체 보기">▦</button><button id="full" aria-label="전체 화면">⤢</button></div>
+<div id="bar"></div>
+<script>
+const S=[...document.querySelectorAll('img.s')],N=S.length;
+let cur=Math.max(0,Math.min(N-1,(parseInt(location.hash.slice(1))||1)-1));
+function show(n){cur=Math.max(0,Math.min(N-1,n));S.forEach((s,i)=>s.classList.toggle('on',i===cur));
+  [cur+1,cur+2].forEach(i=>{if(S[i])S[i].loading='eager';});
+  document.getElementById('count').textContent=(cur+1)+' / '+N;
+  document.getElementById('bar').style.width=((cur+1)/N*100)+'%';history.replaceState(null,'','#'+(cur+1));}
+const grid=document.getElementById('grid');
+S.forEach((s,i)=>{const f=document.createElement('figure');f.innerHTML='<img loading="lazy" src="'+s.src+'" alt=""><figcaption>'+s.alt+'</figcaption>';
+  f.onclick=()=>{grid.classList.remove('on');show(i);};grid.appendChild(f);});
+function toggleGrid(){grid.classList.toggle('on');}
+function toggleFull(){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();}
+addEventListener('keydown',e=>{
+  if(e.key==='Escape'){grid.classList.remove('on');return;}
+  if(grid.classList.contains('on'))return;
+  if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();show(cur+1);}
+  else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();show(cur-1);}
+  else if(e.key==='Home')show(0);else if(e.key==='End')show(N-1);
+  else if(e.key==='f')toggleFull();else if(e.key==='g')toggleGrid();});
+document.getElementById('stage').addEventListener('click',e=>show(e.clientX<innerWidth/3?cur-1:cur+1));
+document.getElementById('prev').onclick=()=>show(cur-1);document.getElementById('next').onclick=()=>show(cur+1);
+document.getElementById('gbtn').onclick=toggleGrid;document.getElementById('full').onclick=toggleFull;
+let tx=null;addEventListener('touchstart',e=>tx=e.touches[0].clientX);
+addEventListener('touchend',e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>40)show(cur+(dx<0?1:-1));tx=null;});
+show(cur);
+</script>
+</body>
+</html>
